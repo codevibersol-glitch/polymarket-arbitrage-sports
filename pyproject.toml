@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymarket-arbitrage-sports"
+version = "0.1.0"
+description = "Sports arbitrage bot for Polymarket prediction markets"
+requires-python = ">=3.9"
+dependencies = [
+    "web3>=6.0",
+    "aiohttp>=3.9",
+    "requests>=2.31",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "schedule>=1.2",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "rich>=13.0",
+    "python-telegram-bot>=20.0",
+    "thefuzz>=0.22",
+    "websockets>=12.0",
+    "Levenshtein>=0.21",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+polyarb = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
